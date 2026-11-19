@@ -1,5 +1,5 @@
-
-
+# Israel Colman
+# 11/13/2026
 
 monday = 1200
 tuesday = 1500
