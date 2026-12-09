@@ -1,0 +1,59 @@
+name steps you added:
+Removed Columns
+Filtered Rows
+Changed Type1	
+
+Will a sale with order date time 2026-01-02 07:47 match the row?
+no
+
+How many steps did 9 renames create?
+1
+
+Tables:
+Category rows - 5
+Date rows - 365
+Employee rows - 10
+Product rows - 15
+Sales rows - 1,620
+Store rows - 3
+Targets rows - 17
+
+Predict a):
+Many to many	
+
+predict b):
+4
+
+What order will the month appear?
+it will be sorted alphabetically
+
+what will a card show for customer rating?
+It will show the sum of customer ratings
+
+
+Reflection Questions:
+1. In Task 1.1 you classified FactTargets as a data table, even though it has only 17 rows. What makes a table a data table rather than a lookup table? 
+
+Because it is a parent table that includes facts and connected keys.
+
+
+2. Explain in your own words, using the word granularity, why relating Targets directly to Sales in Task 3.3 was a problem and how the shared lookups solved it. 
+
+It was a problem because it created a many to many cardinality. There would be no granularity.
+
+
+3. In Task 3.5 Product Count stayed at 15 with Single direction. Why? Give one reason not to set every relationship to Both. 
+
+It stayed at 15 because with single direction filter it doesn't have access to the store table.
+it isn't recommended to set every relationship to both because it could cause incorrect results in report view by opening up unneeded paths 
+
+
+4. In Task 2.3 you replaced null Employee IDs with E00. What would the employee visual in Task 5.2 have shown if you hadn’t, and why is a labelled unknown better than a blank?
+
+It probably would not have shown the revenue for mobile app. And it is better than a blank because you are assigning a unique value to mobile app id.
+
+
+5. Line Total is a calculated column but Revenue vs Target % is a measure. Why couldn’t the percentage be a calculated column? Use the ideas from Student Guide 4.B.4–4.B.5.
+
+because a measure can change depending on selected values like month or store.
+
