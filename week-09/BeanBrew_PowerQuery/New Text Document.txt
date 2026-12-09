@@ -1,0 +1,83 @@
+write down 3 Microsoft products that include power query:
+Excel
+Power apps
+Data factory in Microsoft fabric
+
+Data and queries group buttons:
+Data: Get data, excel workbook, SQL Server, Enter Data, Dataverse, Recent sources
+Queries: Transform data, Refresh
+
+3 Drop downs:
+File origin - 1252: Western European (Windows)
+Delimiter - Comma
+Data Type Detection - Based on first 200 rows
+
+Write down button for ribbon tab:
+Home - Remove Rows
+Transform - Use first row as headers
+Add Column - Date
+View - Advanced Editor
+
+Store code header right click options:
+Remove
+Replace
+Split Column
+Rename
+
+Data type:
+delivery_date - Date
+item_code - Whole Number
+cost_per_unit - Decimal Number
+
+Predict a):
+Yes
+
+Distinct counts:
+ItemDescription - 19
+ReceivedBy - 7
+
+what happends if renamed columns runs before changed type?
+The name will stay the same
+
+Predict b)
+rows - unsure
+stores - will have 2 stores
+Redo steps? - Yes
+
+Advanced Editor Code:
+let
+    Source = Csv.Document(File.Contents("C:\Users\isthe\Documents\PracticeExercises\week-09\BeanBrew_PowerQuery\BeanBrew_PowerQuery\Deliveries_Current.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"delivery_id", type text}, {"line_no", Int64.Type}, {"delivery_date", type date}, {"store_code", type text}, {"supplier_id", type text}, {"item_code", type text}, {"item_desc", type text}, {"units", Int64.Type}, {"unit_size_kg", type number}, {"cost_per_unit", type number}, {"received_by", type text}, {"driver_notes", type text}, {"sys_batch", type text}, {"invoice_ref", type text}}),
+    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"driver_notes", "sys_batch"}),
+    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"delivery_id", "DeliveryID"}, {"line_no", "LineNo"}, {"delivery_date", "DeliveryDate"}, {"store_code", "StoreCode"}, {"supplier_id", "SupplierID"}, {"item_code", "ItemCode"}, {"item_desc", "ItemDescription"}, {"units", "Units"}, {"unit_size_kg", "UnitSizeKg"}, {"cost_per_unit", "CostPerUnit"}, {"received_by", "ReceivedBy"}, {"invoice_ref", "InoviceRef"}}),
+    #"Trimmed Text" = Table.TransformColumns(#"Renamed Columns",{{"ItemDescription", Text.Trim, type text}}),
+    #"Uppercased Text" = Table.TransformColumns(#"Trimmed Text",{{"ReceivedBy", Text.Upper, type text}}),
+    #"Added Custom" = Table.AddColumn(#"Uppercased Text", "LineCost", each [Units] * [CostPerUnit]),
+    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"LineCost", type number}}),
+    #"Added Custom1" = Table.AddColumn(#"Changed Type1", "TotalKg", each [Units] * [UnitSizeKg]),
+    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"TotalKg", type number}}),
+    #"Added Conditional Column" = Table.AddColumn(#"Changed Type2", "SizeBand", each if [TotalKg] >= 20 then "Large" else if [TotalKg] >= 10 then "Medium" else "Small"),
+    #"Changed Type3" = Table.TransformColumnTypes(#"Added Conditional Column",{{"SizeBand", type text}})
+in
+    #"Changed Type3"
+
+
+1. Dana used to clean the export by hand every month. Using Student Guide 3.A.3, explain why Power Query saves her that time, and what would happen if she still edited the CSV in Excel first.
+ 
+Power Query Is a macro language meaning that it save your previous edits and you can go back to them to start from there. If edit happens in excel first you would have to repeat the steps they did again.
+
+
+2. In Task 3.2, why did adding a new Text step not bring the zeros back? What does that tell you about where to fix a problem in a pipeline? 
+
+
+3. In Task 3.5 one moved step broke every step after it. Explain why, using the words step and pipeline.
+
+Moving the rename step before the changed type makes the edits in changed type not work because in that version of changed type the columns had different names. So the pipeline was destructed.
+
+
+4. You used both Remove and Remove Other Columns. Which would you choose for a source whose columns might change, and why? 
+
+5. IT moves the deliveries into SQL Server. Name two of your steps that would fold and say what the benefit is (3.A.4). Then name one job from Task 1.1 that still should not be done in Power Query. 
+
+
