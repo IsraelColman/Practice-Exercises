@@ -1,0 +1,25 @@
+1. Dana asks why her Excel formula =SUM(F2:F320) is “worse” than Sales Total. Using Student Guide 4.A.5, give her two reasons. 
+
+DAX is an expression language which makes it more flexible. DAX Also understands how data is related due to its data model.
+
+
+2. In Task 3.1, why was the Total row’s Avg Order Value not the average of the three stores? Which is right, and why could this number never be stored in a column (4.A.4)? 
+
+That is because avg order value is averaging based on all of the values not just the 3 stores. Because the calculation is not suitable for storage. The reason why is because if there is a new order in # of orders than the calculation will change.
+
+
+3. In Task 4.1 the same multiplication worked as a column but failed as a measure. Explain why, using the words row and single value. 
+
+A measure calculates one value per cell of the visual. The multiplication using just the column would run through every row and would not return a single value. 
+
+
+4. In Task 3.3, which number would you report to the owners as the average rating, 3.85 or 2.50? Why? 
+
+I would report 3.85. Because AVERAGE divides by the number of non blank values which means that it doesn't count the blank ratings that weren't filled out as 0 which would drastically bump the rating down
+
+
+5. Give one job you would do in Power Query and one you would do in DAX for this catering data, and justify each with Student Guide 4.A.9. 
+
+I would use power query to filter data that gets imported. because in power query you can drop unnecessary data.
+
+For DAX I will use it to calculate measures because only DAX can do that.
